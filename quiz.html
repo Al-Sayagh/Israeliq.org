@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewish Warrior Project - Knowledge Assessment</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/certificate.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Star of David Background Elements -->
+    <svg class="magen-david-bg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(60,60)" fill="#0038b8" opacity="0.5">
+            <polygon points="0,-35 30,17.5 -30,17.5"/>
+            <polygon points="0,35 -30,-17.5 30,-17.5"/>
+        </g>
+    </svg>
+    <svg class="magen-david-bg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="top: 60%; right: 5%;">
+        <g transform="translate(60,60)" fill="#0038b8" opacity="0.5">
+            <polygon points="0,-35 30,17.5 -30,17.5"/>
+            <polygon points="0,35 -30,-17.5 30,-17.5"/>
+        </g>
+    </svg>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="main-emblem">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(60,60)">
+                        <polygon points="0,-35 30,17.5 -30,17.5" fill="none" stroke="white" stroke-width="3"/>
+                        <polygon points="0,35 -30,-17.5 30,-17.5" fill="none" stroke="white" stroke-width="3"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="hebrew-title">מדינת ישראל</div>
+            <h1>JEWISH WARRIOR PROJECT</h1>
+            <p class="subtitle">KNOWLEDGE ASSESSMENT</p>
+            <p class="credits">Quiz Created by Zack and Ariel</p>
+        </header>
+
+        <!-- Registration Form Section -->
+        <section class="form-section active" id="formSection">
+            <h2 class="form-title">Candidate Registration</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" placeholder="Enter your last name">
+                </div>
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" placeholder="Enter your first name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="example@domain.com">
+                </div>
+            </div>
+            <div class="button-container">
+                <div></div>
+                <button class="btn btn-primary" id="proceedBtn">PROCEED TO ASSESSMENT</button>
+            </div>
+        </section>
+
+        <!-- Category Selection Section -->
+        <section class="category-menu-section" id="categoryMenuSection">
+            <h2 class="category-menu-title">Select Assessment Mode</h2>
+            
+            <!-- Quiz Type Selection -->
+            <div class="quiz-type-selector">
+                <h3 class="quiz-type-title">Choose Your Mode</h3>
+                <div class="quiz-type-options">
+                    <div class="quiz-type-card" id="practiceCard">
+                        <div class="quiz-type-icon">📚</div>
+                        <div class="quiz-type-name">Practice Mode</div>
+                        <ul class="quiz-type-features">
+                            <li>No time pressure</li>
+                            <li>Show hints before answering</li>
+                            <li>Review explanations anytime</li>
+                            <li>Skip and return to questions</li>
+                            <li>Perfect for learning</li>
+                        </ul>
+                    </div>
+                    <div class="quiz-type-card selected" id="examCard">
+                        <div class="quiz-type-icon">🎓</div>
+                        <div class="quiz-type-name">Exam Mode</div>
+                        <ul class="quiz-type-features">
+                            <li>30-second timer per question</li>
+                            <li>No hints available</li>
+                            <li>Speed bonus points</li>
+                            <li>Certificate if ≥70%</li>
+                            <li>Test your knowledge</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-mode-selector">
+                <button class="mode-btn" id="singleModeBtn">SINGLE SECTION</button>
+                <button class="mode-btn active" id="allModeBtn">COMPLETE ASSESSMENT (50 QUESTIONS)</button>
+            </div>
+
+            <div class="category-grid" id="categoryGrid">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+
+            <div class="button-container">
+                <button class="btn btn-secondary" id="backToFormBtn">◄ BACK</button>
+                <button class="btn btn-primary" id="startQuizBtn">START ASSESSMENT</button>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="quiz-section" id="quizSection">
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progressText">Question 1 of 50</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            
+            <!-- Timer (Exam Mode Only) -->
+            <div class="timer-container" id="timerContainer">
+                <div>
+                    <div class="timer-label">⏱️ Time Remaining</div>
+                </div>
+                <div class="timer-display" id="timerDisplay">30</div>
+                <div>
+                    <div class="timer-label">Bonus Points Available</div>
+                </div>
+            </div>
+            <div class="timer-bar" id="timerBar">
+                <div class="timer-fill" id="timerFill"></div>
+            </div>
+            
+            <!-- Practice Mode Notice -->
+            <div class="practice-mode-notice" id="practiceNotice" style="display: none;">
+                📚 Practice Mode - No time limit. Take your time to learn!
+            </div>
+            
+            <div class="category-badge" id="categoryBadge"></div>
+            
+            <div class="question-card">
+                <div class="question-number" id="questionNumber"></div>
+                <h3 class="question-text" id="questionText"></h3>
+                <div class="options" id="optionsContainer"></div>
+                
+                <!-- Hint Button (Practice Mode) -->
+                <button class="hint-button" id="hintBtn" style="display: none;">💡 Show Hint</button>
+                <div class="hint-text" id="hintText"></div>
+            </div>
+
+            <div class="explanation-section" id="explanationSection">
+                <div class="explanation-title" id="explanationTitle">Explanation:</div>
+                <div class="explanation-text" id="explanationText"></div>
+                <a href="#" class="source-link" id="sourceLink" target="_blank">Source →</a>
+                <div class="auto-progress-notice" id="autoProgressNotice" style="display: none;">
+                    Next question in <span id="countdownTimer">3</span> seconds...
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button class="btn btn-secondary" id="prevBtn">◄ PREVIOUS</button>
+                <button class="btn btn-primary" id="nextBtn">NEXT ►</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <h2 class="results-title">ASSESSMENT COMPLETE</h2>
+            
+            <div class="rank-display">
+                <p class="rank-title">YOUR ACHIEVED RANK</p>
+                <h3 class="rank-name" id="rankName"></h3>
+                <p class="rank-description" id="rankDescription"></p>
+            </div>
+
+            <div class="score-display" id="scoreDisplay"></div>
+            
+            <!-- Speed Bonus Display (if applicable) -->
+            <div class="speed-bonus-display" id="bonusDisplay" style="display: none;">
+                <div>🏆 Speed Bonus Points Earned: +<span id="bonusPoints">0</span></div>
+                <div class="bonus-subtitle">Great reaction time!</div>
+            </div>
+            
+            <!-- Timeout Notice (if applicable) -->
+            <div class="timeout-notice" id="timeoutNotice" style="display: none;">
+                ⏱️ Questions timed out: <span id="timeoutCount">0</span>
+            </div>
+            
+            <p class="result-message" id="resultMessage"></p>
+            
+            <!-- Certificate Notice -->
+            <div class="certificate-notice" id="certificateNotice">
+                <!-- Will be populated based on score -->
+            </div>
+            
+            <div class="category-results" id="categoryResults"></div>
+            
+            <div class="button-container">
+                <button class="btn btn-secondary" id="downloadCertBtn" style="display: none;">📜 DOWNLOAD CERTIFICATE</button>
+                <button class="btn btn-primary" id="reviewBtn">📚 REVIEW ALL ANSWERS</button>
+                <button class="btn btn-primary" id="restartBtn">🔄 RETAKE ASSESSMENT</button>
+            </div>
+            
+            <!-- Review Section -->
+            <div class="review-section" id="reviewSection">
+                <h2 class="review-title">📖 Complete Review</h2>
+                
+                <div class="review-stats">
+                    <h3>Your Performance Summary</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="reviewCorrect">0</div>
+                            <div class="stat-label">Correct</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="reviewIncorrect">0</div>
+                            <div class="stat-label">Incorrect</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="reviewSkipped">0</div>
+                            <div class="stat-label">Skipped</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="reviewPercentage">0%</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-filters">
+                    <button class="filter-btn active" data-filter="all">Show All</button>
+                    <button class="filter-btn" data-filter="correct">✓ Correct Only</button>
+                    <button class="filter-btn" data-filter="incorrect">✗ Incorrect Only</button>
+                    <button class="filter-btn" data-filter="skipped">⊘ Skipped Only</button>
+                </div>
+                
+                <div id="reviewQuestionsContainer">
+                    <!-- Questions will be populated here -->
+                </div>
+                
+                <button class="review-button" id="hideReviewBtn">← BACK TO RESULTS</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts - Critical order for dependencies -->
+    <script src="js/config.js"></script>           <!-- 1. Configuration & Questions -->
+    <script src="js/state.js"></script>             <!-- 2. State management -->
+    <script src="js/ui.js"></script>                <!-- 3. UI functions -->
+    <script src="js/quiz.js"></script>              <!-- 4. Quiz logic -->
+    <script src="js/review.js"></script>            <!-- 5. Review system -->
+    <script src="js/certificate.js"></script>       <!-- 6. Certificate generation -->
+    <script src="js/validation.js"></script>        <!-- 7. Validation & protection -->
+    <script src="js/app.js"></script>               <!-- 8. Main application (last) -->
+</body>
+</html>

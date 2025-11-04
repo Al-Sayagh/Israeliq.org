@@ -1,0 +1,536 @@
+/* certificate.css - Styles pour les résultats, review et certificats */
+
+/* ===== Results Section ===== */
+.results-section {
+    padding: 50px;
+    text-align: center;
+}
+
+.results-title {
+    font-size: 2.5em;
+    color: var(--israel-blue-dark);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.rank-display {
+    margin: 40px 0;
+    padding: 40px;
+    background: linear-gradient(135deg, var(--gray-light), var(--white));
+    border: 3px solid var(--israel-blue);
+    position: relative;
+    border-radius: 8px;
+}
+
+.rank-display::before,
+.rank-display::after {
+    content: '★';
+    position: absolute;
+    font-size: 30px;
+    color: var(--gold);
+    top: 20px;
+}
+
+.rank-display::before {
+    left: 20px;
+}
+
+.rank-display::after {
+    right: 20px;
+}
+
+.rank-title {
+    font-size: 1.2em;
+    color: var(--gray-dark);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.rank-name {
+    font-size: 2.5em;
+    color: var(--israel-blue);
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,56,184,0.1);
+}
+
+.rank-description {
+    font-size: 1.2em;
+    color: var(--gray-dark);
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.score-display {
+    font-size: 3.5em;
+    color: var(--israel-blue);
+    margin: 30px 0;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0,56,184,0.1);
+}
+
+.speed-bonus-display {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: var(--israel-blue-dark);
+    padding: 15px 30px;
+    border-radius: 8px;
+    margin: 20px auto;
+    max-width: 400px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.bonus-subtitle {
+    font-size: 0.9em;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+.timeout-notice {
+    color: var(--warning);
+    margin: 10px 0;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.result-message {
+    font-size: 1.3em;
+    color: var(--gray-dark);
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.certificate-notice {
+    margin: 30px auto;
+    max-width: 600px;
+}
+
+.category-results {
+    margin-top: 50px;
+    text-align: left;
+}
+
+.category-results h3 {
+    color: var(--israel-blue-dark);
+    margin-bottom: 25px;
+    font-size: 1.4em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.category-result {
+    padding: 20px;
+    margin-bottom: 15px;
+    background: var(--gray-light);
+    border-left: 5px solid var(--israel-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+    border-radius: 4px;
+}
+
+.category-result:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-sm);
+}
+
+.category-result h4 {
+    color: var(--gray-dark);
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.category-score {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.score-text {
+    color: var(--israel-blue);
+    font-weight: 700;
+    font-size: 1.1em;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* ===== Review Section ===== */
+.review-section {
+    display: none;
+    padding: 50px;
+    background: var(--gray-light);
+    margin-top: 40px;
+    text-align: left;
+    border-radius: 8px;
+}
+
+.review-section.active {
+    display: block;
+}
+
+.review-title {
+    text-align: center;
+    color: var(--israel-blue-dark);
+    font-size: 2em;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.review-stats {
+    background: linear-gradient(135deg, var(--gray-light), var(--white));
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 2px solid var(--israel-blue);
+    text-align: center;
+    border-radius: 8px;
+}
+
+.review-stats h3 {
+    color: var(--israel-blue-dark);
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--israel-blue);
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: var(--gray-dark);
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.review-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid var(--israel-blue);
+    background: var(--white);
+    color: var(--israel-blue);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 4px;
+    font-family: 'Heebo', sans-serif;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--israel-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.review-question-card {
+    background: var(--white);
+    border: 2px solid var(--gray-medium);
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    transition: var(--transition);
+    border-radius: 8px;
+}
+
+.review-question-card.correct {
+    border-left: 5px solid var(--success);
+}
+
+.review-question-card.incorrect {
+    border-left: 5px solid var(--error);
+}
+
+.review-question-card.skipped {
+    border-left: 5px solid var(--gold);
+}
+
+.review-question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.review-question-number {
+    color: var(--israel-blue);
+    font-weight: 700;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.review-status-badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.review-status-badge.correct {
+    background: var(--success);
+    color: var(--white);
+}
+
+.review-status-badge.incorrect {
+    background: var(--error);
+    color: var(--white);
+}
+
+.review-status-badge.skipped {
+    background: var(--gold);
+    color: var(--gray-dark);
+}
+
+.review-question-text {
+    font-size: 1.2em;
+    color: var(--gray-dark);
+    margin-bottom: 20px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.review-options {
+    margin-bottom: 20px;
+}
+
+.review-option {
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    background: var(--gray-light);
+    border: 2px solid transparent;
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.review-option.user-selected {
+    border-color: var(--israel-blue);
+    background: rgba(0, 56, 184, 0.05);
+}
+
+.review-option.correct-answer {
+    border-color: var(--success);
+    background: rgba(34, 153, 84, 0.05);
+}
+
+.review-option.user-selected.incorrect {
+    border-color: var(--error);
+    background: rgba(231, 76, 60, 0.05);
+}
+
+.review-option-letter {
+    font-weight: 700;
+    margin-right: 15px;
+    color: var(--gray-dark);
+}
+
+.review-option-marker {
+    margin-left: auto;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.marker-correct {
+    background: var(--success);
+    color: var(--white);
+}
+
+.marker-incorrect {
+    background: var(--error);
+    color: var(--white);
+}
+
+.marker-selected {
+    background: var(--israel-blue);
+    color: var(--white);
+}
+
+.review-explanation {
+    background: #f0f8ff;
+    border-left: 4px solid var(--israel-blue);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 4px;
+}
+
+.review-explanation-title {
+    font-weight: 700;
+    color: var(--israel-blue-dark);
+    margin-bottom: 10px;
+}
+
+.review-explanation-text {
+    color: var(--gray-dark);
+    line-height: 1.6;
+}
+
+.review-source {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: var(--israel-blue);
+    font-style: italic;
+}
+
+.review-button {
+    background: linear-gradient(135deg, var(--israel-blue), var(--israel-blue-dark));
+    color: var(--white);
+    padding: 20px 40px;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 30px auto;
+    display: block;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    border-radius: 4px;
+    font-family: 'Heebo', sans-serif;
+}
+
+.review-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== Certificate Earned Badge ===== */
+.certificate-earned-badge {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: var(--israel-blue-dark);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    max-width: 500px;
+}
+
+.certificate-earned-badge h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+/* ===== No Certificate Notice ===== */
+.no-certificate-notice {
+    background: rgba(231, 76, 60, 0.1);
+    border: 2px solid var(--error);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.no-certificate-notice h3 {
+    color: var(--error);
+    margin-bottom: 10px;
+}
+
+.no-certificate-notice p {
+    color: var(--gray-dark);
+    margin: 10px 0;
+}
+
+.no-certificate-notice strong {
+    color: var(--error);
+    font-weight: 700;
+}
+
+/* ===== Print Styles ===== */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .container {
+        box-shadow: none;
+        border: none;
+    }
+    
+    .button-container,
+    .review-filters,
+    .review-button,
+    .btn {
+        display: none !important;
+    }
+    
+    .review-question-card {
+        page-break-inside: avoid;
+    }
+    
+    .results-section,
+    .review-section {
+        padding: 20px;
+    }
+}
+
+/* ===== Accessibility Improvements ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    /* Dark mode support can be added here if needed */
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--israel-blue);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .btn,
+    .option,
+    .category-card,
+    .quiz-type-card {
+        border-width: 3px;
+    }
+    
+    .score-display,
+    .rank-name {
+        text-shadow: none;
+    }
+}
