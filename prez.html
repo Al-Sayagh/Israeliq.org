@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Israel Debate Toolkit - Facts & Evidence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --israel-blue: #0038b8;
+            --israel-light-blue: #0056d6;
+            --israel-white: #ffffff;
+            --gold: #ffd700;
+            --dark-text: #1a1a1a;
+            --light-gray: #f5f5f5;
+            --shadow: 0 4px 20px rgba(0,56,184,0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Star of David Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0,56,184,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0,56,184,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0,56,184,0.02) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--israel-blue) 0%, var(--israel-light-blue) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before, .header::after {
+            content: '✡';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            color: white;
+        }
+
+        .header::before {
+            top: -30px;
+            left: -30px;
+            transform: rotate(-15deg);
+        }
+
+        .header::after {
+            bottom: -30px;
+            right: -30px;
+            transform: rotate(15deg);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--israel-blue);
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-pill {
+            padding: 0.75rem 1.5rem;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .nav-pill:hover {
+            background: var(--israel-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,56,184,0.3);
+        }
+
+        .nav-pill.active {
+            background: var(--israel-blue);
+            color: white;
+            border-color: var(--gold);
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Myth Sections */
+        .myth-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .myth-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .myth-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--israel-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .myth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, transparent 50%, rgba(0,56,184,0.05) 50%);
+            transform: rotate(45deg);
+            transform-origin: top right;
+        }
+
+        .myth-title {
+            color: var(--israel-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .myth-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: var(--israel-blue);
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Fact Cards */
+        .fact-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(0,56,184,0.15);
+            border-color: var(--israel-blue);
+        }
+
+        .fact-title {
+            color: var(--israel-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .fact-content {
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .fact-content ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .fact-content li {
+            margin: 0.5rem 0;
+            position: relative;
+        }
+
+        .fact-content li::marker {
+            color: var(--israel-blue);
+        }
+
+        /* Search Box Styles */
+        .search-container {
+            background: white;
+            padding: 1rem;
+            margin: 1rem auto;
+            max-width: 1200px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            border: 2px solid var(--israel-blue);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.2);
+        }
+
+        .search-results {
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .search-result-item {
+            padding: 0.5rem;
+            border-left: 3px solid var(--israel-blue);
+            margin-bottom: 0.5rem;
+            background: var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-result-item:hover {
+            background: var(--israel-blue);
+            color: white;
+        }
+
+        /* Copy Button Styles */
+        .copy-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: var(--israel-blue);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .copy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255,215,0,0.5);
+        }
+
+        .copy-button.copied {
+            background: #28a745;
+            color: white;
+        }
+
+        /* Progress Indicator */
+        .progress-bar {
+            height: 4px;
+            background: var(--light-gray);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10001;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--israel-blue), var(--gold));
+            width: 10%;
+            transition: width 0.5s ease;
+        }
+
+        /* Quick Facts Panel */
+        .quick-facts {
+            background: linear-gradient(135deg, white, #f8f9fa);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--gold);
+        }
+
+        .quick-facts h3 {
+            color: var(--israel-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .fact-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--israel-blue);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .fact-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--israel-blue);
+        }
+
+        .fact-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Timeline Styles */
+        .timeline-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-container {
+            position: relative;
+            padding: 2rem 0;
+            overflow-x: auto;
+        }
+
+        .timeline {
+            position: relative;
+            min-width: 1200px;
+            height: 400px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--israel-blue), var(--israel-light-blue));
+            transform: translateY(-50%);
+        }
+
+        .timeline-item {
+            position: absolute;
+            text-align: center;
+            width: 120px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: scale(1.1);
+        }
+
+        .timeline-item.top {
+            bottom: 55%;
+        }
+
+        .timeline-item.bottom {
+            top: 55%;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border: 3px solid var(--israel-blue);
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .timeline-item.major .timeline-dot {
+            width: 30px;
+            height: 30px;
+            background: var(--israel-blue);
+            border-color: var(--gold);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--israel-blue);
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .timeline-event {
+            font-size: 0.85rem;
+            color: #666;
+            padding: 0.5rem;
+            background: var(--light-gray);
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .timeline-connector {
+            position: absolute;
+            width: 2px;
+            background: var(--israel-blue);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item.top .timeline-connector {
+            bottom: 0;
+            height: 30px;
+        }
+
+        .timeline-item.bottom .timeline-connector {
+            top: 0;
+            height: 30px;
+        }
+
+        /* Related Myths */
+        .related-myths {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 2px dashed var(--israel-blue);
+        }
+
+        .related-myths h4 {
+            color: var(--israel-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .related-link {
+            display: inline-block;
+            margin: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: white;
+            color: var(--israel-blue);
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .related-link:hover {
+            background: var(--israel-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav-container,
+            .search-container,
+            .progress-bar,
+            .lightbox-modal,
+            .copy-button {
+                display: none !important;
+            }
+            
+            .myth-section {
+                display: block !important;
+                page-break-after: always;
+            }
+            
+            .header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 3px solid black;
+            }
+            
+            .myth-card {
+                box-shadow: none !important;
+                border: 1px solid #000;
+            }
+            
+            .image-gallery {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Mobile Improvements */
+        @media (max-width: 768px) {
+            .search-container {
+                margin: 0.5rem;
+            }
+            
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-pills {
+                padding-bottom: 1rem;
+            }
+        }
+
+        /* Debate Phrasing with Copy Button */
+        .debate-phrasing {
+            background: linear-gradient(135deg, var(--israel-blue), var(--israel-light-blue));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .debate-phrasing::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 100px;
+            opacity: 0.1;
+        }
+
+        .debate-phrasing-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .debate-phrasing-text {
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sources */
+        .sources {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border-left: 3px solid var(--israel-blue);
+        }
+
+        .sources-title {
+            font-weight: bold;
+            color: var(--israel-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .sources-list {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Lightbox Modal Styles */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid white;
+            border-radius: 5px;
+        }
+
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0 2rem;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            z-index: 10000;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 56, 184, 0.5);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--israel-blue);
+            transform: scale(1.1);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            padding: 1rem;
+            background: rgba(0, 56, 184, 0.5);
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--israel-blue);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .lightbox-next {
+            right: 20px;
+            border-radius: 5px 0 0 5px;
+        }
+
+        /* Image Gallery Improvements */
+        .image-gallery {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 15px;
+            border: 2px solid var(--israel-blue);
+        }
+
+        .image-gallery h4 {
+            color: var(--israel-blue);
+            margin-bottom: 1rem;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,56,184,0.2);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #f8f8f8;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .image-card img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-description {
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* Reading List */
+        .reading-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .reading-list h3 {
+            color: var(--israel-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .reading-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reading-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .reading-list li::before {
+            content: '📚';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .intro-title {
+            color: var(--israel-blue);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark-text);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .myth-title {
+                font-size: 1.4rem;
+            }
+            
+            .nav-pills {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .myth-card {
+                padding: 1.5rem;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        /* Smooth transitions */
+        body {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Israel Debate Toolkit</h1>
+        <p class="subtitle">Quick Facts + How to Use Them</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showSection('intro')">Introduction</button>
+            <button class="nav-pill" onclick="showSection('quickfacts')">Quick Facts</button>
+            <button class="nav-pill" onclick="showSection('myth1')">Myth 1: Colonial Project</button>
+            <button class="nav-pill" onclick="showSection('myth2')">Myth 2: Jews Started It</button>
+            <button class="nav-pill" onclick="showSection('myth3')">Myth 3: Inevitable Displacement</button>
+            <button class="nav-pill" onclick="showSection('myth4')">Myth 4: Apartheid State</button>
+            <button class="nav-pill" onclick="showSection('myth5')">Myth 5: Ethnic Cleansing</button>
+            <button class="nav-pill" onclick="showSection('myth6')">Myth 6: Leaders Want Peace</button>
+            <button class="nav-pill" onclick="showSection('myth7')">Myth 7: White Ethnostate</button>
+            <button class="nav-pill" onclick="showSection('myth8')">Myth 8: Control Narrative</button>
+            <button class="nav-pill" onclick="showSection('reading')">Reading List</button>
+        </div>
+    </nav>
+
+    <!-- Search Container -->
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchBox" placeholder="Search for keywords, dates, or topics..." onkeyup="performSearch()">
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-container">
+        <!-- Introduction -->
+        <section id="intro" class="myth-section active">
+            <div class="intro-section">
+                <h2 class="intro-title">Welcome to the Israel Debate Toolkit</h2>
+                <p class="intro-text">
+                    This comprehensive resource provides factual, well-sourced responses to common myths and misconceptions about Israel. 
+                    Each section includes historical context, verifiable data, and effective debate phrasing to help you engage in informed discussions.
+                    Navigate through the myths using the menu above to explore the evidence-based responses.
+                </p>
+            </div>
+            
+            <!-- Historical Timeline -->
+            <div class="timeline-section">
+                <h3 style="color: var(--israel-blue); text-align: center; margin-bottom: 1rem;">Historical Timeline - Key Events</h3>
+                <div class="timeline-container">
+                    <div class="timeline">
+                        <div class="timeline-line"></div>
+                        
+                        <!-- 1834 -->
+                        <div class="timeline-item top" style="left: 5%;">
+                            <div class="timeline-event">Safed Massacre - Jews attacked before Zionism</div>
+                            <div class="timeline-date">1834</div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        
+                        <!-- 1882 -->
+                        <div class="timeline-item bottom" style="left: 12%;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-date">1882</div>
+                            <div class="timeline-event">First Aliyah begins - Before British rule</div>
+                        </div>
+                        
+                        <!-- 1897 -->
+                        <div class="timeline-item top" style="left: 18%;">
+                            <div class="timeline-event">First Zionist Congress</div>
+                            <div class="timeline-date">1897</div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        
+                        <!-- 1917 -->
+                        <div class="timeline-item bottom major" style="left: 25%;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-date">1917</div>
+                            <div class="timeline-event">British Mandate begins</div>
+                        </div>
+                        
+                        <!-- 1920 -->
+                        <div class="timeline-item top" style="left: 30%;">
+                            <div class="timeline-event">Nebi Musa riots - Haganah formed</div>
+                            <div class="timeline-date">1920</div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        
+                        <!-- 1929 -->
+                        <div class="timeline-item bottom" style="left: 36%;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-date">1929</div>
+                            <div class="timeline-event">Hebron Massacre</div>
+                        </div>
+                        
+                        <!-- 1937 -->
+                        <div class="timeline-item top major" style="left: 42%;">
+                            <div class="timeline-event">Peel Plan - Jews accept 17%, Arabs reject 75%</div>
+                            <div class="timeline-date">1937</div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        
+                        <!-- 1939 -->
+                        <div class="timeline-item bottom" style="left: 47%;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-date">1939</div>
+                            <div class="timeline-event">White Paper - 75,000 Jews limit during Holocaust</div>
+                        </div>
+                        
+                        <!-- 1941 -->
+                        <div class="timeline-item top" style="left: 52%;">
+                            <div class="timeline-event">Farhud pogrom in Baghdad</div>
+                            <div class="timeline-date">1941</div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        
+                        <!-- 1947 -->
+                        <div class="timeline-item bottom major" style="left: 58%;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-date">1947</div>
+                            <div class="timeline-event">UN Partition - Arabs start civil war Nov 30</div>
+                        </div>
+                        
+                        <!-- 1948 -->
+                        <div class="timeline-item top major" style="left: 64%;">
+                            <div class="timeline-event">Israel Independence - Arab armies invade</div>
+                            <div class="timeline-date">1948</div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        
+                        <!-- 1967 -->
+                        <div class="timeline-item bottom major" style="left: 75%;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-date">1967</div>
+                            <div class="timeline-event">Six-Day War - Khartoum's "Three No's"</div>
+                        </div>
+                        
+                        <!-- 1984-91 -->
+                        <div class="timeline-item top" style="left: 85%;">
+                            <div class="timeline-event">Operations Moses & Solomon - Ethiopian Jews</div>
+                            <div class="timeline-date">1984-91</div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        
+                        <!-- 2023 -->
+                        <div class="timeline-item bottom major" style="left: 94%;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-date">2023</div>
+                            <div class="timeline-event">Oct 7 Hamas massacre</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth2')">→ Myth 2: Jews Started It</span>
+                    <span class="related-link" onclick="showSection('myth5')">→ Myth 5: Ethnic Cleansing</span>
+                    <span class="related-link" onclick="showSection('myth7')">→ Myth 7: White Ethnostate</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Facts Section -->
+        <section id="quickfacts" class="myth-section">
+            <div class="quick-facts">
+                <h3>Quick Facts - Key Numbers to Remember</h3>
+                <div class="facts-grid">
+                    <div class="fact-item">
+                        <div class="fact-number">700,000+</div>
+                        <div class="fact-text">Jews expelled from Arab countries after 1948</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">17%</div>
+                        <div class="fact-text">Land Jews accepted in 1937 Peel Plan (Arabs got 75%)</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">300%</div>
+                        <div class="fact-text">Palestinian population growth since 1967</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">20%</div>
+                        <div class="fact-text">Arab citizens of Israel with full rights</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">80%</div>
+                        <div class="fact-text">Drop in suicide bombings after security barrier</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">1834</div>
+                        <div class="fact-text">Safed massacre - decades before Zionism</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">1882</div>
+                        <div class="fact-text">First Aliyah - before British involvement</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">450-500K</div>
+                        <div class="fact-text">Total population in 1882 - room for all</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">6%</div>
+                        <div class="fact-text">Gaza population decrease since Oct 7 (vs 50%+ in real genocides)</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">75,000</div>
+                        <div class="fact-text">Jewish immigration limit in 1939 White Paper during Holocaust</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">20,000</div>
+                        <div class="fact-text">Ethiopian Jews airlifted to safety</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-number">Nov 30, 1947</div>
+                        <div class="fact-text">Arabs started civil war - day after UN Partition Plan</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 1 -->
+        <section id="myth1" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">1</span>
+                    "Israel was a colonial project backed by Britain"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">Land Purchases</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>All Jewish land was bought legally under Ottoman and British Mandate law.</li>
+                            <li>In the 1920s, over 60% of purchases came from absentee Arab landlords living outside "Mandate Palestine," with the rest mostly from local Arab landowners.</li>
+                            <li>In the 1930s, about 25% of Jewish-acquired land was sold by local Arab landowners ("Palestinians"), while the majority still came from absentee landlords.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Anglo-American Committee of Inquiry (1946); Kenneth W. Stein, The Land Question in Palestine, 1917–1939; British Mandate Village Statistics (1945).</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <button class="copy-button" onclick="copyToClipboard(this, 'debate1-1')">Copy</button>
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text" id="debate1-1">
+                        "Colonizers steal land. Jews bought it all – much of it from absentee Arab landlords, and around a quarter in the 1930s from local Arabs (today called 'Palestinians'). If it was colonial theft, why were Arabs selling? Jews bought every dunam legally up until 1947, when Arabs launched a civil war. And just like Germany lost land after starting and losing a war, so too did the local Arabs."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">First Aliyah & First Zionist Congress (before Britain)</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>First Aliyah began in 1882, First Zionist Congress in 1897.</li>
+                            <li>The British Mandate began only in 1917.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Anita Shapira, Israel: A History.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "How can it be a British colonial project if Jews were immigrating and organizing decades before Britain even ruled the land?"
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Peel Plan (1937) – The FIRST Two-State Solution</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Jews accepted just 17% of the land (even though they were ~30% of the population).</li>
+                            <li>Arabs were offered over 75% and rejected it.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Peel Commission Report, Cmd. 5479 (1937).</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "If Zionism was colonial, why accept a tiny 17% while Arabs got over 75% and still said no?"
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">British White Paper (1939)</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Limited Jews to 75,000 immigrants in 5 years.</li>
+                            <li>Promised an Arab state within 10 years.</li>
+                            <li>Arabs still rejected it.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Palestine: Statement of Policy (Cmd. 6019), May 1939.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "The British blocked Jews from entering during the Holocaust and promised Arabs a state. If Jews were colonial partners, why would Britain strangle Jewish immigration and hand the future to the Arabs?"
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">No Imperial Backing</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>In 1947–48, the U.S. imposed an arms embargo and gave no military or financial aid to the Yishuv.</li>
+                            <li>The CIA predicted major Arab invasion and intense conflict, but offered no expectation of American or British rescue.</li>
+                            <li>Britain ended its Mandate on May 15, 1948, withdrew all forces, and took no role in defending the Jews against the invading Arab armies.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">CIA National Intelligence Estimate 35/1, The Consequences of the Partition of Palestine (1947); U.S. State Department archives on the 1947 arms embargo; British Government announcement of termination of Mandate (Cmd. 7044, 1947).</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Colonies get funded and protected. In 1948, the U.S. embargoed weapons, Britain pulled out its troops, and the CIA foresaw an Arab invasion with no outside help. That's not colonial backing, that's abandonment."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/land-purchase.jpg" alt="Jews purchasing Arab land deed">
+                            <div class="image-description">
+                                Rabbi Moses Porush and an Arab landowner with deed documenting legal land purchase - proof of legitimate transactions, not colonial theft.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth2')">→ Myth 2: Jews Started It</span>
+                    <span class="related-link" onclick="showSection('myth3')">→ Myth 3: Displacement</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 2 -->
+        <section id="myth2" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">2</span>
+                    "The Jews Started It"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">1834 Peasants' Revolt</div>
+                    <div class="fact-content">
+                        Jews in Safed were massacred, long before Zionism or the First Aliyah.
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Jacob Barnai, The Jews in Palestine in the Eighteenth Century; contemporary accounts.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Arabs attacked Jews in 1834, decades before Zionism. Violence wasn't 'defense against settlers.' Later displacements were a reaction to Arab violence, not a Zionist plan."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Mandate-Era Pogroms</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>1920 Nebi Musa</li>
+                            <li>1921 Jaffa</li>
+                            <li>1929 Hebron and Safed massacres</li>
+                            <li>All happened while Jews were still buying land legally.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Shaw Commission Report (1930) on 1929 massacres; Palin Commission on 1920 riots.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Jews were massacred, including non-Zionist Jews, while still buying land legally… before they even had an army."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Civil War (1947)</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>On Nov 29, 1947, the UN General Assembly passed the Partition Plan (Resolution 181): Jews accepted it; Arabs rejected it.</li>
+                            <li>On Nov 30, 1947, Arab militias ambushed buses on the coastal road near Lydda, killing 5 Jewish passengers; later the same day, another 13 Jews were killed in a second ambush — 18 civilians total on the first day of hostilities.</li>
+                            <li>These attacks marked the start of the 1947–48 Civil War, months before the Arab state armies invaded in May 1948.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">UN Palestine Commission reports to the Security Council (Dec 1947); Benny Morris, 1948: A History of the First Arab-Israeli War (2008).</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "The civil war started the day after the Partition Plan, with Arabs killing Jewish civilians. Jews didn't 'plan displacement'... they fought back after being attacked."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/hebron-massacre-newspaper.jpg" alt="Hebron massacre newspaper">
+                            <div class="image-description">
+                                The Baltimore News headline: "Massacre of women, children at Hebron told by refugees" (1929) - documenting violence against Jewish civilians.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth1')">→ Myth 1: Colonial Project</span>
+                    <span class="related-link" onclick="showSection('myth4')">→ Myth 4: Apartheid State</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 3 -->
+        <section id="myth3" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">3</span>
+                    "Displacement was inevitable"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">Population in 1882</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Only 450,000–500,000 people lived on the land.</li>
+                            <li>Space existed for Jewish return without displacing anyone.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Justin McCarthy, The Population of Palestine (1983).</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "There were under half a million people in the land. It wasn't overcrowded… there was room for Jews to return."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Zionist Views on Transfer (pre-1948)</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Benny Morris (The Birth of the Palestinian Refugee Problem) notes that the majority of Zionists opposed forced displacement, even on ethical grounds.</li>
+                            <li>The Zionist mainstream emphasized coexistence and buying land legally.</li>
+                            <li>No binding master plan for expulsion was ever adopted.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Benny Morris, The Birth of the Palestinian Refugee Problem Revisited, 1947–1949 (1987).</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "The majority of Zionists opposed expulsion. Jews bought land, built farms, and envisioned coexistence. There was never a blanket policy to displace Arabs, and the refugee crisis came from war, not a pre-planned ethnic cleansing."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">No Top-Down Expulsion Plan</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Ben-Gurion ordered some Arab villages left alone if they hadn't revolted.</li>
+                            <li>Examples: Abu Ghosh (an Arab village near Jerusalem that remained neutral and was left intact) and Nazareth (where Ben-Gurion personally intervened to prevent expulsion in July 1948).</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Benny Morris, 1948: A History of the First Arab–Israeli War.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "There was no blanket expulsion policy. Villages that didn't revolt often stayed. This was about security, not ethnicity."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/jerusalem-population.png" alt="Jerusalem Population Chart">
+                            <div class="image-description">
+                                Population chart showing Jerusalem's demographics in the 19th century - evidence of natural growth patterns, not displacement.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth1')">→ Myth 1: Colonial Project</span>
+                    <span class="related-link" onclick="showSection('myth5')">→ Myth 5: Ethnic Cleansing</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 4 -->
+        <section id="myth4" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">4</span>
+                    "Israel is genocidal / an apartheid state"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">Haganah = Defense</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Formed in 1920, after pogroms like the 1920 Nebi Musa riots and 1921 Jaffa riots, where Jews were massacred while defenseless.</li>
+                            <li>It began as a clandestine self-defense militia under British rule, not as a standing army.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Jews didn't come with an army. They built one only after being slaughtered defenseless in pogroms."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Checkpoints & Restrictions</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Easing restrictions has repeatedly coincided with terror upticks. Example: In 2022, Israel issued around 17,000 work permits for Gazans (a record high). Hamas exploited this period of loosened controls to plan the October 7, 2023 massacre, in which over 1,200 Israelis were killed.</li>
+                            <li>Suicide bombings dropped sharply after the security barrier (2002–2003) and tighter checkpoints went up. From 2000–2003, over 130 suicide bombings killed ~500 Israelis; by 2004–2005, the number of such attacks dropped by more than 80%.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Israel Security Agency (Shabak) annual reports; Daniel Byman & Matthew Sachs, The Palestinian Suicide Bombing Campaign (Brookings, 2002); UN/IDF security statistics.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Checkpoints aren't about race, they're about survival. Every time Israel eases restrictions, terror spikes. The wall and checkpoints cut suicide bombings by over 80%... saving countless lives."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Arab Citizens of Israel</div>
+                    <div class="fact-content">
+                        20% of Israel's citizens are Arab, with full voting rights, doctors, judges, parliament members.
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Israel Central Bureau of Statistics.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "If Israel is apartheid, how are Arabs voting, serving as judges, and running hospitals?"
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">1967 Six-Day War</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Israel could have kept everything but offered land back.</li>
+                            <li>Arabs responded with the "Three No's": no peace, no recognition, no negotiations.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Khartoum Resolution, Sept 1, 1967.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "If Israel wanted conquest or genocide, why offer land back in 1967 and get the 'Three No's' in return?"
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Post-1967 Military Dominance</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>After the Six-Day War, Israel held overwhelming military power and could have annihilated or expelled the Arab population under its control.</li>
+                            <li>Instead, the "Palestinian" population grew by over 300% from 1967 to today.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Israel Central Bureau of Statistics; UN Population Division; World Bank demographic data.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Israel had total power in 1967 and didn't wipe out the "Palestinians". Since then, "Palestinians" have grown by 300%."
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Gaza (Post–Oct 7, 2023)</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Even using Al Jazeera's pro-Palestinian numbers, the population has decreased only about 6%.</li>
+                            <li>Real genocides cut populations by 50% or more.</li>
+                            <li>Gaza is one of the densest places on Earth (15,000 people per square mile), yet the population is largely intact despite Israel's overwhelming capability.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Al Jazeera population figures; UN population density data.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Even Al Jazeera admits Gaza's population has dropped only 6% since October 7. Real genocides cut populations in half or more. Gaza is one of the densest places on Earth—if Israel wanted to wipe them out, it could have in a day. The numbers prove this isn't genocide."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/nebi-musa-1920.jpg" alt="Nebi Musa riots 1920">
+                            <div class="image-description">
+                                Nebi Musa festival in Jerusalem, April 1920 - coinciding with Arab nationalist riots against Jews.
+                            </div>
+                        </div>
+                        <div class="image-card">
+                            <img src="images/western-wall-1967.jpg" alt="Paratroopers at Western Wall 1967">
+                            <div class="image-description">
+                                Israeli paratroopers at the Western Wall, 1967 - emotional return after 19 years of Jordanian occupation.
+                            </div>
+                        </div>
+                        <div class="image-card">
+                            <img src="images/six-day-war-montage.png" alt="Six Day War Montage">
+                            <div class="image-description">
+                                Six-Day War montage - Israel defending against multiple Arab armies.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 5 -->
+        <section id="myth5" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">5</span>
+                    "Jews ethnically cleansed Arabs"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">Real Ethnic Cleansing</div>
+                    <div class="fact-content">
+                        <ul>
+                            <li>Over 700,000 Jews were expelled or fled from Arab states after 1948.</li>
+                            <li>Arab countries today have almost no Jews left, while Israel still has 20% Arabs with full rights.</li>
+                            <li>In 2014, the UN's refugee agency (UNHCR) confirmed Jews displaced from Arab states after 1948 qualify as refugees under international law.</li>
+                        </ul>
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Martin Gilbert, In Ishmael's House; Norman Stillman, The Jews of Arab Lands in Modern Times.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "The real ethnic cleansing happened in Arab states, where over 700,000 Jews were expelled and their communities erased. In 2014, the UN's refugee agency even confirmed they should be recognized as refugees. Today, those countries have virtually no Jews left, while in Israel, Arabs still make up 20% of the population and live with full rights."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/farhud-baghdad.jpg" alt="Farhud pogrom Baghdad 1941">
+                            <div class="image-description">
+                                Aftermath of the Farhud pogrom - Jewish homes and businesses destroyed in violent anti-Jewish rioting.
+                            </div>
+                        </div>
+                        <div class="image-card">
+                            <img src="images/iraqi-jews-fleeing.jpg" alt="Iraqi Jews fleeing to Palestine">
+                            <div class="image-description">
+                                Iraqi Jews fleeing Baghdad after the 1941 Farhud pogrom, seeking refuge in Palestine.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth3')">→ Myth 3: Displacement</span>
+                    <span class="related-link" onclick="showSection('myth4')">→ Myth 4: Apartheid State</span>
+                    <span class="related-link" onclick="showSection('myth7')">→ Myth 7: White Ethnostate</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 6 -->
+        <section id="myth6" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">6</span>
+                    "Palestinian leaders want peace and progress"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">Musa Alami's ADS Farm</div>
+                    <div class="fact-content">
+                        A model rehabilitation farm built for Palestinians in the 1940s. Palestinians themselves burned it down because it undermined the "Right of Return."
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Benny Morris, 1948: A History of the First Arab–Israeli War; Issa Khalaf, Politics in Palestine: Arab Factionalism and Social Disintegration, 1939–1948.</div>
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Modern Echo</div>
+                    <div class="fact-content">
+                        Hamas and PIJ repeat the same pattern today—using civilians as shields, rejecting development, and planning attacks even after Israel opens borders. Example: in 2022, Israel expanded work permits after Hamas sat out of a PIJ attack, but it was only a setup for October 7.
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">IDF Intelligence Directorate briefings (2022); Jerusalem Post; Times of Israel (August 2022 ceasefire coverage).</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Palestinian leaders have consistently chosen rejection over progress. They destroyed the ADS farm in the 1940s, and today Hamas and PIJ do the same… blocking development, using civilians as shields, and plotting terror even when Israel opens borders."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/london-conference-1939.jpg" alt="London Conference 1939">
+                            <div class="image-description">
+                                1939 London Conference - Palestinian delegates rejected British compromise proposals favorable to Arabs.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth1')">→ Myth 1: Colonial Project</span>
+                    <span class="related-link" onclick="showSection('myth8')">→ Myth 8: Control Narrative</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 7 -->
+        <section id="myth7" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">7</span>
+                    "Israel is a white ethnostate"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">Demographics</div>
+                    <div class="fact-content">
+                        Over half of Israeli Jews are Mizrahi/Sephardi (Middle Eastern, North African) rather than European Ashkenazi.
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Israel Central Bureau of Statistics, Statistical Abstract of Israel.</div>
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Jewish Refugees from Arab Lands</div>
+                    <div class="fact-content">
+                        Over 700,000 Jews expelled/fled from Arab states (1948–70s).
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Sources:</div>
+                        <div class="sources-list">Martin Gilbert, In Ishmael's House; Norman Stillman, The Jews of Arab Lands in Modern Times.</div>
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Arab Minority in Israel</div>
+                    <div class="fact-content">
+                        ~20% of citizens are Arab Muslims/Christians, with full voting and civil rights.
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Israel Central Bureau of Statistics, 2023 report.</div>
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Druze & Bedouin</div>
+                    <div class="fact-content">
+                        Druze and some Bedouin serve proudly in the IDF and government.
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Seth J. Frantzman, Arabs and Jews in the Israeli Army.</div>
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <div class="fact-title">Ethiopian Jews</div>
+                    <div class="fact-content">
+                        ~20,000 airlifted in Operations Moses (1984–85) and Solomon (1991).
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">Howard M. Lenhoff, Black Jews, Jews, and Other Heroes: How Grassroots Activism Led to the Rescue of the Ethiopian Jews.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Israel isn't a white ethnostate. More than half of Israelis are Middle Eastern or African. 20% are Arab citizens with equal rights. Druze and Bedouin fight in the army. Israel even airlifted 20,000 Ethiopian Jews to safety. Meanwhile, every Arab country drove out its Jews completely."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/druze-community.jpg" alt="Druze community in Israel">
+                            <div class="image-description">
+                                Druze men in traditional clothing - integral part of Israeli society.
+                            </div>
+                        </div>
+                        <div class="image-card">
+                            <img src="images/druze-soldier.jpg" alt="Druze IDF soldier">
+                            <div class="image-description">
+                                Druze soldier serving in the Israel Defense Forces.
+                            </div>
+                        </div>
+                        <div class="image-card">
+                            <img src="images/yemenite-jews.jpg" alt="Yemenite Jews migration">
+                            <div class="image-description">
+                                Yemenite Jews traveling to Aden en route to Israel.
+                            </div>
+                        </div>
+                        <div class="image-card">
+                            <img src="images/british-escort-jews.jpg" alt="British soldiers escorting Jews">
+                            <div class="image-description">
+                                British soldiers escort Jewish civilians evacuated during Arab riots.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth4')">→ Myth 4: Apartheid State</span>
+                    <span class="related-link" onclick="showSection('myth5')">→ Myth 5: Ethnic Cleansing</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myth 8 -->
+        <section id="myth8" class="myth-section">
+            <div class="myth-card">
+                <h2 class="myth-title">
+                    <span class="myth-number">8</span>
+                    "Israel controls the narrative"
+                </h2>
+                
+                <div class="fact-card">
+                    <div class="fact-title">Qatar's Soft Power</div>
+                    <div class="fact-content">
+                        Qatar funds billions into U.S. universities and runs Al Jazeera, spreading the same ideology as Hamas, just with propaganda instead of rockets.
+                    </div>
+                    <div class="sources">
+                        <div class="sources-title">Source:</div>
+                        <div class="sources-list">U.S. Dept. of Education, Foreign Gifts and Contracts Report.</div>
+                    </div>
+                </div>
+
+                <div class="debate-phrasing">
+                    <div class="debate-phrasing-title">Debate phrasing:</div>
+                    <div class="debate-phrasing-text">
+                        "Qatar, which shares the same ideology as Hamas, is the single largest foreign donor to U.S. higher education. They bankroll campuses and media like Al Jazeera to push their agenda. That's not Israel controlling the narrative, it's Qatar."
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <h4>📸 Historical Evidence</h4>
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="images/hamas-anniversary.jpg" alt="Hamas 25th anniversary rally">
+                            <div class="image-description">
+                                Hamas 25th anniversary rally in Gaza - massive crowd with flags and rocket replicas.
+                            </div>
+                        </div>
+                        <div class="image-card">
+                            <img src="images/abu-akleh-mural.jpg" alt="Shireen Abu Akleh mural">
+                            <div class="image-description">
+                                Al Jazeera reporter mural - representing Qatar's media influence through Al Jazeera.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-myths">
+                    <h4>Related Topics:</h4>
+                    <span class="related-link" onclick="showSection('myth6')">→ Myth 6: Leaders Want Peace</span>
+                    <span class="related-link" onclick="showSection('myth1')">→ Myth 1: Colonial Project</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reading List -->
+        <section id="reading" class="myth-section">
+            <div class="reading-list">
+                <h3>Reading List</h3>
+                <ul>
+                    <li>Benny Morris – 1948: A History of the First Arab–Israeli War</li>
+                    <li>Anita Shapira – Israel: A History</li>
+                    <li>Efraim Karsh – Palestine Betrayed</li>
+                    <li>Michael Oren – Six Days of War</li>
+                    <li>Martin Gilbert – Israel: A History; In Ishmael's House</li>
+                    <li>Walter Laqueur – A History of Zionism</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox-modal">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">&#10094;</span>
+        <span class="lightbox-nav lightbox-next" onclick="changeImage(1)">&#10095;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-image" class="lightbox-image" src="" alt="">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        // Image data for lightbox
+        let currentImageIndex = 0;
+        let allImages = [];
+
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            // Initialize images
+            const imageCards = document.querySelectorAll('.image-card');
+            imageCards.forEach(card => {
+                const img = card.querySelector('img');
+                const caption = card.querySelector('.image-description');
+                if (img) {
+                    allImages.push({
+                        src: img.src,
+                        alt: img.alt,
+                        caption: caption ? caption.textContent : ''
+                    });
+                    
+                    img.addEventListener('click', function() {
+                        openLightbox(this.src, this.alt, caption ? caption.textContent : '');
+                    });
+                }
+            });
+            
+            // Update progress on first load
+            updateProgress();
+        });
+
+        // Copy to clipboard function
+        function copyToClipboard(button, textId) {
+            const text = document.getElementById(textId).textContent;
+            navigator.clipboard.writeText(text).then(function() {
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+
+        // Search functionality
+        function performSearch() {
+            const searchBox = document.getElementById('searchBox');
+            const searchResults = document.getElementById('searchResults');
+            const query = searchBox.value.toLowerCase();
+            
+            if (query.length < 3) {
+                searchResults.innerHTML = '';
+                return;
+            }
+            
+            searchResults.innerHTML = '';
+            const sections = document.querySelectorAll('.myth-section');
+            let results = [];
+            
+            sections.forEach(section => {
+                const content = section.textContent.toLowerCase();
+                if (content.includes(query)) {
+                    const title = section.querySelector('h2, h3');
+                    if (title) {
+                        const snippet = getSnippet(section, query);
+                        results.push({
+                            title: title.textContent,
+                            section: section.id,
+                            snippet: snippet
+                        });
+                    }
+                }
+            });
+            
+            if (results.length > 0) {
+                results.forEach(result => {
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `<strong>${result.title}</strong><br><small>${result.snippet}</small>`;
+                    div.onclick = () => {
+                        showSection(result.section);
+                        searchBox.value = '';
+                        searchResults.innerHTML = '';
+                    };
+                    searchResults.appendChild(div);
+                });
+            } else {
+                searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+            }
+        }
+
+        // Get text snippet for search results
+        function getSnippet(section, query) {
+            const text = section.textContent;
+            const index = text.toLowerCase().indexOf(query);
+            const start = Math.max(0, index - 30);
+            const end = Math.min(text.length, index + query.length + 30);
+            return '...' + text.substring(start, end) + '...';
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const pills = document.querySelectorAll('.nav-pill');
+            const activePill = document.querySelector('.nav-pill.active');
+            const currentIndex = Array.from(pills).indexOf(activePill);
+            const progress = ((currentIndex + 1) / pills.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+        }
+
+        // Open lightbox function
+        function openLightbox(src, alt, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            
+            currentImageIndex = allImages.findIndex(img => img.src === src);
+            
+            lightboxImage.src = src;
+            lightboxImage.alt = alt;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.add('active');
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close lightbox function
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Change image in lightbox
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            
+            if (currentImageIndex >= allImages.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = allImages.length - 1;
+            }
+            
+            const currentImage = allImages[currentImageIndex];
+            document.getElementById('lightbox-image').src = currentImage.src;
+            document.getElementById('lightbox-image').alt = currentImage.alt;
+            document.getElementById('lightbox-caption').textContent = currentImage.caption;
+        }
+
+        // Close lightbox on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft' && document.getElementById('lightbox').classList.contains('active')) {
+                changeImage(-1);
+            } else if (e.key === 'ArrowRight' && document.getElementById('lightbox').classList.contains('active')) {
+                changeImage(1);
+            }
+        });
+
+        // Close lightbox when clicking outside
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Section Management
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.myth-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            const pills = document.querySelectorAll('.nav-pill');
+            pills.forEach(pill => {
+                pill.classList.remove('active');
+            });
+            
+            // Find the corresponding nav pill
+            const navPills = Array.from(pills);
+            const targetPill = navPills.find(pill => 
+                pill.textContent.toLowerCase().includes(sectionId.replace('myth', '')) || 
+                pill.onclick.toString().includes(sectionId)
+            );
+            
+            if (targetPill) {
+                targetPill.classList.add('active');
+            } else if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            
+            updateProgress();
+            
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Keyboard navigation for sections
+        document.addEventListener('keydown', (e) => {
+            const activePill = document.querySelector('.nav-pill.active');
+            const pills = Array.from(document.querySelectorAll('.nav-pill'));
+            const currentIndex = pills.indexOf(activePill);
+            
+            if (!document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'ArrowRight' && currentIndex < pills.length - 1) {
+                    pills[currentIndex + 1].click();
+                } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    pills[currentIndex - 1].click();
+                }
+            }
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fact-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Print function
+        function printToolkit() {
+            window.print();
+        }
+
+        // Page load
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
