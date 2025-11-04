@@ -1,5 +1,44 @@
 // app.js - Orchestration principale de l'application
 
+/**
+ * ===================================================================
+ * == FONCTION POUR L'ENVOI DES DONNÉES D'INSCRIPTION À NETLIFY ==
+ * ===================================================================
+ * Prépare et envoie les données d'inscription à Netlify Forms.
+ * Cette fonction utilise l'API Fetch pour envoyer les données en arrière-plan.
+ */
+function sendRegistrationToNetlify() {
+  
+  // 1. On crée un objet pour stocker nos données.
+  const submissionData = {
+    "form-name": "quiz-submissions", // 🔑 Très important : doit correspondre au 'name' du formulaire HTML.
+    "firstName": document.getElementById('firstName').value.trim(),
+    "lastName":  document.getElementById('lastName').value.trim(),
+    "email":     document.getElementById('email').value.trim(),
+    "quizMode":  State.quizMode || 'all',
+    "quizType":  State.quizType || 'exam'
+  };
+
+  // 2. On transforme cet objet en une chaîne de caractères au format x-www-form-urlencoded.
+  const encodedData = Object.keys(submissionData)
+    .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(submissionData[key]))
+    .join('&');
+
+  // 3. On envoie les données à Netlify en utilisant une requête POST.
+  fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: encodedData
+  })
+  .then(() => {
+    console.log("Form submission successful: Registration data sent to Netlify.");
+  })
+  .catch(error => {
+    console.error("Netlify form submission error:", error);
+  });
+}
+
+
 const App = {
     initialized: false,
     
@@ -202,6 +241,11 @@ const App = {
         
         // Save user info
         State.setUserInfo(firstName, lastName, email);
+        
+        // ==========================================================
+        // == APPEL DE LA FONCTION D'ENVOI À NETLIFY ! ==
+        // ==========================================================
+        sendRegistrationToNetlify();
         
         // Transition
         setTimeout(() => {

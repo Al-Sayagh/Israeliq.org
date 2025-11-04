@@ -271,5 +271,34 @@
     <script src="js/certificate.js"></script>       <!-- 6. Certificate generation -->
     <script src="js/validation.js"></script>        <!-- 7. Validation & protection -->
     <script src="js/app.js"></script>               <!-- 8. Main application (last) -->
+
+
+<!-- =================================================================== -->
+<!-- == FORMULAIRE FACTICE POUR NETLIFY (VERSION SIMPLIFIÉE) == -->
+<!-- == Collecte uniquement l'inscription. NE PAS SUPPRIMER. == -->
+<!-- =================================================================== -->
+<form name="quiz-submissions" netlify netlify-honeypot="bot-field" hidden>
+  
+  <!-- Champ technique requis par Netlify -->
+  <input type="hidden" name="form-name" value="quiz-submissions" />
+
+  <!-- Champ anti-spam (pot de miel) -->
+  <p hidden>
+    <label>
+      Ne remplissez pas ce champ si vous êtes humain: <input name="bot-field" />
+    </label>
+  </p>
+
+  <!-- === Champs pour l'INSCRIPTION UNIQUEMENT === -->
+  <input type="text" name="firstName" />
+  <input type="text" name="lastName" />
+  <input type="email" name="email" />
+  <input type="text" name="quizMode" />
+  <input type="text" name="quizType" />
+  
+</form>
+
+
+
 </body>
 </html>
